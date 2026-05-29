@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Event.Title}} - host</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>{{.Event.Title}}</h1>
+    <p class="tz">Session length: {{.DurationLabel}}. Event time zone: {{.Event.TZ}}. Start times are shown in your time zone.</p>
+
+    <section class="participants card">
+      <h2>Participants ({{.Total}})</h2>
+      <ul>
+        {{range .Participants}}
+          <li>
+            <strong>{{.Name}}</strong>{{if .IsHost}} (host){{end}} -
+            <a href="/p/{{.Token}}">personal link</a>
+          </li>
+        {{end}}
+      </ul>
+      <form method="post" action="/e/{{.SelfToken}}/participants" class="add">
+        <input name="name" placeholder="Participant name" required>
+        <button type="submit">Add participant</button>
+      </form>
+    </section>
+
+    <section class="schedule card">
+      <h2>When you can start</h2>
+      <p class="hint">Click and drag across cells to mark suitable start times.</p>
+      <form id="availability-form" method="post" action="/p/{{.SelfToken}}/availability">
+        {{template "grid" .}}
+        <button type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

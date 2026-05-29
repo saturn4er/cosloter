@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Event.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>{{.Event.Title}}</h1>
+    <p>Hi, <strong>{{.SelfName}}</strong>! Mark when you can start.</p>
+    <p class="tz">Session length: {{.DurationLabel}}. Event time zone: {{.Event.TZ}}. Start times are shown in your time zone. Participants: {{.Total}}.</p>
+    <p class="hint">Click and drag across cells to mark suitable start times.</p>
+    <form id="availability-form" method="post" action="/p/{{.SelfToken}}/availability" class="schedule card">
+      {{template "grid" .}}
+      <button type="submit">Save</button>
+    </form>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

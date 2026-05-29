@@ -1,0 +1,24 @@
+{{define "grid"}}
+<div class="best">
+  {{if .Best}}Everyone is free:
+    <span class="best-list">{{range .Best}}<span class="best-slot" data-utc="{{.}}"></span>{{end}}</span>
+  {{else}}No start time works for everyone yet.{{end}}
+</div>
+<div class="grid-scroll">
+  <div id="grid" class="grid" style="--cols: {{len .Days}};" data-duration-min="{{.Event.DurationMinutes}}">
+    <div class="corner"></div>
+    {{range .Days}}
+      <div class="day-header" data-utc="{{(index .Cells 0).Unix}}">{{.Date}}</div>
+    {{end}}
+    {{range $hi, $label := .Rows}}
+      <div class="hour-label" data-utc="{{(index (index $.Days 0).Cells $hi).Unix}}">{{$label}}</div>
+      {{range $day := $.Days}}
+        {{$cell := index $day.Cells $hi}}
+        {{$u := $cell.Unix}}
+        <div class="cell{{if index $.Mine $u}} mine{{end}}"
+             data-utc="{{$u}}" data-count="{{index $.Counts $u}}" data-total="{{$.Total}}"></div>
+      {{end}}
+    {{end}}
+  </div>
+</div>
+{{end}}

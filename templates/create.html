@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosloter - new event</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Create event</h1>
+    <form method="post" action="/events" class="create">
+      <label>Title <input name="title" required></label>
+      <label>Your name (host) <input name="host_name" required></label>
+      <label>Session length (hours)
+        <input type="number" name="duration_hours" min="0.5" step="0.5" value="4" required>
+      </label>
+      <div class="row">
+        <label>Date from <input type="date" name="date_start" required></label>
+        <label>Date to <input type="date" name="date_end" required></label>
+      </div>
+      <div class="row">
+        <label>Earliest start (hour) <input type="number" name="hour_start" min="0" max="23" value="10" required></label>
+        <label>Latest start (hour) <input type="number" name="hour_end" min="1" max="24" value="23" required></label>
+      </div>
+      <label>Start time step
+        <select name="step_minutes">
+          <option value="30">every 30 minutes</option>
+          <option value="60" selected>every hour</option>
+          <option value="120">every 2 hours</option>
+        </select>
+      </label>
+      <label>Time zone <select name="tz" id="tz"></select></label>
+      <button type="submit">Create</button>
+    </form>
+  </main>
+  <script>
+    (function () {
+      var sel = document.getElementById('tz');
+      var local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      var zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [local]);
+      zones.forEach(function (z) {
+        var o = document.createElement('option');
+        o.value = z; o.textContent = z; if (z === local) o.selected = true;
+        sel.appendChild(o);
+      });
+    })();
+  </script>
+</body>
+</html>
