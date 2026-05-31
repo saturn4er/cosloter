@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"os"
 
+	_ "time/tzdata"
+
 	"cosloter/internal/store"
 	"cosloter/internal/web"
 )
